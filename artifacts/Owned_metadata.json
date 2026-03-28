@@ -1,0 +1,51 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/Ownable.sol": "Owned"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/Ownable.sol": {
+			"keccak256": "0xb508365f6904b3a4bb216aa577682dc85327a740a433601db9715d41faa1a965",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://cef15f39bd0ae26a9f708313a3f7a3fface151a6697393e698da92f180614943",
+				"dweb:/ipfs/QmT1GVd6P46uLgPqP9ESM1f3iCuyM5fzWP46UxRnHaXYPm"
+			]
+		}
+	},
+	"version": 1
+}

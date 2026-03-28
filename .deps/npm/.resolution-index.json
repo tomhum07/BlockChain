@@ -1,0 +1,18 @@
+{
+  "contracts/SimpleESCrow.sol": {
+    "__sources__": {
+      "contracts/SimpleESCrow.sol": {
+        "content": "//SPDX-License-Identifier: MIT\r\n \r\npragma solidity ^0.8.20;\r\n\r\ncontract Escrow{\r\n    address public buyer;\r\n    address public seller;\r\n    uint public amount; // tiền ký quỹ\r\n\r\n    enum State {\r\n        AWAITING_PAYMENT,\r\n        AWAITING_DELIVERY,\r\n        COMPLETE,\r\n        REFUNDED\r\n    }\r\n    State public  currentState;\r\n\r\n    constructor(address _seller){\r\n        buyer =msg.sender;\r\n        seller=_seller;\r\n        currentState = State.AWAITING_PAYMENT;\r\n    }\r\n\r\n    modifier onlybuyer(){\r\n        require(msg.sender ==buyer, \"only buyer allowed!!\");\r\n        _;\r\n    }\r\n\r\n    modifier onlySellerr(){\r\n        require(msg.sender ==seller, \"only seller allowed!!\");\r\n        _;\r\n    }\r\n\r\n    modifier inState(State expectedState){\r\n        require(currentState ==expectedState, \"Invalid state\");\r\n        _;\r\n    }\r\n\r\n//function deposit() buyer gửi tiền vào smart contract để ký quỹ, trang thái lúc này State.AWAITING_PAYMENT\r\n    function deposit() external payable onlybuyer inState(State.AWAITING_PAYMENT){\r\n        amount=msg.value;\r\n        currentState = State.AWAITING_DELIVERY;\r\n    }\r\n//function confirmDelivery() buyer xác nhận đã nhận hàng trang thái lúc này State.COMPLETE\r\n    function confirmDelivery() external onlybuyer inState(State.AWAITING_DELIVERY){\r\n        (bool sent, ) = seller.call{value: amount}(\"\");\r\n        require(sent, \"Failed to send Ether\");\r\n        currentState = State.COMPLETE;\r\n    }\r\n\r\n//function refund() buyer không nhận được hàng, tiền sẽ trả về cho người mua, State.REFUNDED\r\n    function refund() external onlySellerr inState(State.AWAITING_DELIVERY){\r\n        (bool sent, ) = buyer.call{value: amount}(\"\");\r\n        require(sent, \"Failed to send Ether\");\r\n        currentState = State.REFUNDED;\r\n    }\r\n\r\n\r\n\r\n\r\n\r\n\r\n    // define các event để lấy Log cho các function ghi.\r\n\r\n}\r\n",
+        "file": "contracts/SimpleESCrow.sol"
+      }
+    }
+  },
+  "contracts/ExampleAddress.sol": {
+    "__sources__": {
+      "contracts/ExampleAddress.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity 0.8.31;\r\n\r\ncontract ExampleAddress {\r\n    address public myAddress;\r\n\r\n    function setMyAddress (address _myaddress) public {\r\n        myAddress = _myaddress;\r\n    }\r\n\r\n    function getAddressBalence () public view returns (uint) {\r\n        return myAddress.balance;\r\n    }\r\n}\r\n",
+        "file": "contracts/ExampleAddress.sol"
+      }
+    }
+  }
+}

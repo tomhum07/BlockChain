@@ -1,0 +1,66 @@
+{
+	"compiler": {
+		"version": "0.8.31+commit.fd3a2265"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"name": "ownerAddress",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "updateAddress",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/ExampleMsg.sol": "ExampleMsg"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/ExampleMsg.sol": {
+			"keccak256": "0x50e6a1be44ac1c611d89cb4ee5a3c0223333554ca9d3772f99af861332ecc2e5",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://428419bdf98f54d70eb7ca6f52aae6832ef8be219ada4befdf74c4c24fe31481",
+				"dweb:/ipfs/QmaEFnYU4eTXNM49SHQ7cFPXLEEEAxX7xaFGw3UCkHsnhf"
+			]
+		}
+	},
+	"version": 1
+}
