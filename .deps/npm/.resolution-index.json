@@ -1,4 +1,36 @@
 {
+  "contracts/ExampleAddress.sol": {
+    "__sources__": {
+      "contracts/ExampleAddress.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity 0.8.31;\r\n\r\ncontract ExampleAddress {\r\n    address public myAddress;\r\n\r\n    function setMyAddress (address _myaddress) public {\r\n        myAddress = _myaddress;\r\n    }\r\n\r\n    function getAddressBalence () public view returns (uint) {\r\n        return myAddress.balance;\r\n    }\r\n}\r\n",
+        "file": "contracts/ExampleAddress.sol"
+      }
+    }
+  },
+  "contracts/Mycontract.sol": {
+    "__sources__": {
+      "contracts/Mycontract.sol": {
+        "content": "//SPDX-License-Identifier: MIT\r\npragma solidity ^0.5.15;\r\n\r\ncontract Mycontract {\r\n    uint public myUint = 9;\r\n    function setUint(uint _myUint) public {\r\n        myUint = _myUint;\r\n    }\r\n}",
+        "file": "contracts/Mycontract.sol"
+      }
+    }
+  },
+  "contracts/InheritanceModifierExample.sol": {
+    "__sources__": {
+      "contracts/InheritanceModifierExample.sol": {
+        "content": "//SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\ncontract InheritanceModifierExample {\r\n mapping(address => uint) public tokenBalance;\r\n address owner;\r\n uint tokenPrice = 1 ether;\r\n \r\n constructor() {\r\n owner = msg.sender;\r\n tokenBalance[owner] = 100;\r\n }\r\n modifier onlyOwner() {\r\n require(msg.sender == owner, \"You are not allowed\");\r\n _;\r\n }\r\n \r\n function createNewToken() public onlyOwner {\r\n tokenBalance[owner]++;\r\n }\r\n \r\n function burnToken() public onlyOwner {\r\n tokenBalance[owner]--;\r\n }\r\n \r\n function purchaseToken() public payable {\r\n require((tokenBalance[owner] * tokenPrice) / msg.value > 0, \"not enough tokens\");\r\n tokenBalance[owner] -= msg.value / tokenPrice;\r\n tokenBalance[msg.sender] += msg.value / tokenPrice;\r\n }\r\n \r\n function sendToken(address _to, uint _amount) public {\r\n require(tokenBalance[msg.sender] >= _amount, \"Not enough tokens\");\r\n tokenBalance[msg.sender] -= _amount;\r\n tokenBalance[_to] += _amount;\r\n }\r\n \r\n}",
+        "file": "contracts/InheritanceModifierExample.sol"
+      }
+    }
+  },
+  "contracts/ExampleUint.sol": {
+    "__sources__": {
+      "contracts/ExampleUint.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity 0.8.31;\r\n\r\ncontract ExampleUint {\r\n    uint256 public myUint; // 0 -> (2^256)-1\r\n    uint8 public myUint8 = 253; // 0 -> 255\r\n    uint8 public myUint8EXP = 2**4; // ~ 16\r\n    int public  myInt = -9; // -(2^255) -> (2^255)-1\r\n\r\n    function setMyUint (uint256 _myuint) public {\r\n        myUint = _myuint;\r\n    }\r\n\r\n    function incrementUint() public  {\r\n        myUint++;\r\n    }\r\n\r\n    function incrementUint8() public  {\r\n        myUint8++;\r\n    }\r\n\r\n    function incrementUint8EXP() public  {\r\n        myUint8EXP++;\r\n    }\r\n\r\n    function decrementInt () public {\r\n        myInt--;\r\n    }\r\n}\r\n",
+        "file": "contracts/ExampleUint.sol"
+      }
+    }
+  },
   "contracts/SimpleESCrow.sol": {
     "__sources__": {
       "contracts/SimpleESCrow.sol": {
@@ -7,11 +39,19 @@
       }
     }
   },
-  "contracts/ExampleAddress.sol": {
+  "contracts/Ticketing.sol": {
     "__sources__": {
-      "contracts/ExampleAddress.sol": {
-        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity 0.8.31;\r\n\r\ncontract ExampleAddress {\r\n    address public myAddress;\r\n\r\n    function setMyAddress (address _myaddress) public {\r\n        myAddress = _myaddress;\r\n    }\r\n\r\n    function getAddressBalence () public view returns (uint) {\r\n        return myAddress.balance;\r\n    }\r\n}\r\n",
-        "file": "contracts/ExampleAddress.sol"
+      "contracts/Ticketing.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.0;\r\n\r\ncontract TicketingSolution{\r\n\r\n    uint8 constant private _VALID = 1;\r\n    uint8 constant private _BURNED = 2;\r\n    uint8 constant private _DELETED = 3;\r\n\r\n    struct User {\r\n        uint[] ticketIds;//các vé mà user này sở hữu;\r\n        bool _is;\r\n    }\r\n    uint[] tickets;\r\n\r\n    mapping(uint => uint) mapTicketIdToUserId;\r\n    mapping(uint => uint8) mapTicketIdToTicketState;\r\n    mapping(uint => User) mapUserIdToUser;\r\n\r\n    function _assignTicketToUser(uint _ticketId, uint _userId) private {\r\n        mapTicketIdToUserId[_ticketId] = _userId;\r\n        User storage user= mapUserIdToUser[_userId];\r\n        if (!user._is) {user._is = true;}\r\n        user.ticketIds.push(_ticketId);\r\n    }\r\n    function injectTicket(uint _ticketId, uint _userId ) public {\r\n        tickets.push(_ticketId);\r\n        mapTicketIdToTicketState[_ticketId]=_VALID;\r\n        _assignTicketToUser(_ticketId, _userId);\r\n    }\r\n\r\n}",
+        "file": "contracts/Ticketing.sol"
+      }
+    }
+  },
+  "contracts/CertificateManager.sol": {
+    "__sources__": {
+      "contracts/CertificateManager.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.20;\r\n\r\ncontract CertificateManager {\r\n    address public owner;\r\n\r\n    struct Certificate {\r\n        string certHash;\r\n        address studentWallet;\r\n        uint256 issueDate;\r\n        uint256 expirationDate; // Lưu thời hạn (0 nếu vĩnh viễn)\r\n        bool isValid;           // Đánh dấu bằng thật hay đã bị thu hồi\r\n        bool exists;\r\n    }\r\n\r\n    mapping(string => Certificate) private certificates;\r\n\r\n    event CertificateIssued(string certHash, address indexed studentWallet, uint256 issueDate, uint256 expirationDate);\r\n    event CertificateRevoked(string certHash);\r\n\r\n    modifier onlyOwner() {\r\n        require(msg.sender == owner, \"Only owner can perform this action\");\r\n        _;\r\n    }\r\n\r\n    constructor() {\r\n        owner = msg.sender;\r\n    }\r\n\r\n    // CẤP BẰNG\r\n    function issueCertificate(string memory _hash, address _studentWallet, uint256 _expirationDate) public onlyOwner {\r\n        require(!certificates[_hash].exists, \"Certificate already exists!\");\r\n        \r\n        certificates[_hash] = Certificate({\r\n            certHash: _hash,\r\n            studentWallet: _studentWallet,\r\n            issueDate: block.timestamp,\r\n            expirationDate: _expirationDate,\r\n            isValid: true,\r\n            exists: true\r\n        });\r\n        \r\n        emit CertificateIssued(_hash, _studentWallet, block.timestamp, _expirationDate);\r\n    }\r\n\r\n    // XÁC THỰC BẰNG\r\n    function verifyCertificate(string memory _hash) public view returns (bool, address, uint256, uint256) {\r\n        require(certificates[_hash].exists, \"Certificate not found\");\r\n        Certificate memory cert = certificates[_hash];\r\n        \r\n        return (cert.isValid, cert.studentWallet, cert.issueDate, cert.expirationDate);\r\n    }\r\n\r\n    // THU HỒI BẰNG (Dùng khi có sai sót)\r\n    function revokeCertificate(string memory _hash) public onlyOwner {\r\n        require(certificates[_hash].exists, \"Certificate not found\");\r\n        certificates[_hash].isValid = false;\r\n        \r\n        emit CertificateRevoked(_hash);\r\n    }\r\n}",
+        "file": "contracts/CertificateManager.sol"
       }
     }
   }

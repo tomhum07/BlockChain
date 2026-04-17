@@ -1,0 +1,64 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_ticketId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_userId",
+						"type": "uint256"
+					}
+				],
+				"name": "injectTicket",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/Ticketing.sol": "TicketingSolution"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/Ticketing.sol": {
+			"keccak256": "0xbda79d017bcdfbed2f0773a66ae7e59d3caf55e41b825cbc958db72fcf8b4d5f",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://d2f6251acfc71c8cd4a60481b55d9d4b6754e00c075f6601d61539c88b34235d",
+				"dweb:/ipfs/QmSgywJnmPkdD2z8gpaspvc7DuHnkjEkp3iyELsapoUT1n"
+			]
+		}
+	},
+	"version": 1
+}
